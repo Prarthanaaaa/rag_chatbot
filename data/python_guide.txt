@@ -1,0 +1,12 @@
+Python Programming Guide
+
+Python is a high-level, interpreted programming language known for its simplicity and readability. It's widely used in web development, data science, artificial intelligence, and automation.
+
+Key Features of Python:
+- Easy to learn and use
+- Large standard library
+- Cross-platform compatibility
+- Strong community support
+- Extensive third-party packages
+
+Python is particularly popular in data science due to libraries like pandas, numpy, and scikit-learn.
