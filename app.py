@@ -1,8 +1,13 @@
 import streamlit as st
 import ollama
+import os
 from db import VectorDB
 
 st.set_page_config(page_title="RAG Chatbot", page_icon="🤖")
+
+# Configure Ollama client for Docker environment
+OLLAMA_BASE_URL = os.getenv('OLLAMA_BASE_URL', 'http://localhost:11434')
+ollama_client = ollama.Client(host=OLLAMA_BASE_URL)
 
 @st.cache_resource
 def get_db():
@@ -19,8 +24,8 @@ Question: {query}
 Answer:"""
     
     try:
-        response = ollama.generate(
-            model='llama3.1:8b',
+        response = ollama_client.generate(
+            model='tinyllama',
             prompt=prompt,
             options={'temperature': 0.7}
         )
